@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Детский центр «Эрудит» — Полярный</title>
+    <meta name="description" content="Детский центр развития «Эрудит» в Полярном. Подготовка к школе, творчество, скорочтение, шахматы и развивающие занятия.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           01. ОСНОВНЫЕ ПЕРЕМЕННЫЕ
+        ========================================= */
+
+        :root {
+            --paper: #fffdf8;
+            --white: #ffffff;
+            --ink: #202c3b;
+            --muted: #777e88;
+            --line: #e8e4dc;
+
+            --blue: #13a9d0;
+            --pink: #ee5c8e;
+            --orange: #ffb52e;
+            --purple: #9862c5;
+            --green: #8bc34a;
+
+            --font-main: "Nunito", sans-serif;
+            --font-display: "Rubik", sans-serif;
+
+            --container: 1160px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--ink);
+            background: var(--paper);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(var(--container), calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 25px;
+            height: 3px;
+            background: var(--pink);
+        }
+
+
+        /* =========================================
+           02. ШАПКА
+        ========================================= */
+
+        .header {
+            position: relative;
+            z-index: 5;
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-inner {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-description {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .navigation a {
+            position: relative;
+            padding-block: 8px;
+            color: #555e69;
+            font-size: 12px;
+            font-weight: 800;
+            transition: color .2s ease;
+        }
+
+        .navigation a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink);
+            transition: width .2s ease;
+        }
+
+        .navigation a:hover {
+            color: var(--pink);
+        }
+
+        .navigation a:hover::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-phone {
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .header-phone span {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            padding: 0 23px;
+            background: var(--pink);
+            color: white;
+            border: 2px solid var(--pink);
+            font-size: 12px;
+            font-weight: 900;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .button:hover {
+            background: transparent;
+            color: var(--pink);
+        }
+
+        .button-dark {
+            background: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .button-dark:hover {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .button-arrow {
+            font-size: 17px;
+            line-height: 1;
+        }
+
+
+        /* =========================================
+           03. ПЕРВЫЙ ЭКРАН
+        ========================================= */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 0.88fr;
+            align-items: center;
+            gap: 55px;
+            min-height: 620px;
+            padding-block: 70px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 13px;
+            border: 1px solid var(--line);
+            background: white;
+            color: #606875;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .hero-label-mark {
+            width: 9px;
+            height: 9px;
+            background: var(--green);
+        }
+
+        .hero h1 {
+            max-width: 630px;
+            margin-top: 25px;
+            font-family: var(--font-display);
+            font-size: clamp(48px, 6vw, 76px);
+            font-weight: 900;
+            line-height: 1.02;
+            letter-spacing: -4px;
+        }
+
+        .hero-title-blue {
+            color: var(--blue);
+        }
+
+        .hero-title-pink {
+            color: var(--pink);
+        }
+
+        .hero-description {
+            max-width: 470px;
+            margin-top: 25px;
+            color: #737b86;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .hero-description strong {
+            color: var(--ink);
+            font-weight: 900;
+        }
+
+        .hero-bottom {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .hero-phone {
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .hero-phone small {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           04. ЛОГОТИП
+           Простое изображение без композиции
+        ========================================= */
+
+        .hero-art {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 430px;
+        }
+
+        .art-logo {
+            display: block;
+            width: min(75%, 340px);
+            height: auto;
+            object-fit: contain;
+        }
+
+
+        /* =========================================
+           05. ЦВЕТНАЯ ПОЛОСА
+        ========================================= */
+
+        .color-strip {
+            background: var(--ink);
+            color: white;
+        }
+
+        .strip-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .strip-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 75px;
+            padding: 15px 20px;
+            border-right: 1px solid #ffffff20;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .7px;
+        }
+
+        .strip-item:first-child {
+            border-left: 1px solid #ffffff20;
+        }
+
+        .strip-number {
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .strip-item:nth-child(1) .strip-number {
+            color: var(--blue);
+        }
+
+        .strip-item:nth-child(2) .strip-number {
+            color: var(--pink);
+        }
+
+        .strip-item:nth-child(3) .strip-number {
+            color: var(--orange);
+        }
+
+        .strip-item:nth-child(4) .strip-number {
+            color: var(--green);
+        }
+
+
+        /* =========================================
+           06. УСЛУГИ
+        ========================================= */
+
+        .services {
+            padding-block: 100px;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 35px;
+            margin-bottom: 42px;
+        }
+
+        .section-title {
+            margin-top: 17px;
+            font-family: var(--font-display);
+            font-size: clamp(34px, 4vw, 48px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .section-description {
+            max-width: 380px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line);
+        }
+
+        .service-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 205px;
+            padding: 23px;
+            background: var(--white);
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            transition: background .2s ease;
+        }
+
+        .service-card:hover {
+            background: #faf8f2;
+        }
+
+        .service-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .service-index {
+            color: #a4a5a9;
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .service-age {
+            padding: 6px 9px;
+            background: #f2f0eb;
+            color: #69717b;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .service-card h3 {
+            max-width: 270px;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
+        .service-card p {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.65;
+        }
+
+        .service-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 19px;
+        }
+
+        .service-price {
+            color: var(--accent);
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .service-mark {
+            width: 25px;
+            height: 5px;
+            background: var(--accent);
+        }
+
+        .service-card:nth-child(6n + 1) {
+            --accent: var(--blue);
+        }
+
+        .service-card:nth-child(6n + 2) {
+            --accent: var(--pink);
+        }
+
+        .service-card:nth-child(6n + 3) {
+            --accent: var(--purple);
+        }
+
+        .service-card:nth-child(6n + 4) {
+            --accent: #d78c18;
+        }
+
+        .service-card:nth-child(6n + 5) {
+            --accent: #6b9f3c;
+        }
+
+        .service-card:nth-child(6n + 6) {
+            --accent: #168ba9;
+        }
+
+        .price-note {
+            margin-top: 19px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           07. О ЦЕНТРЕ
+        ========================================= */
+
+        .about {
+            padding-block: 90px;
+            background: #f1f5f6;
+            border-top: 1px solid #e5ebeb;
+            border-bottom: 1px solid #e5ebeb;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: start;
+            gap: 75px;
+        }
+
+        .about-title {
+            margin-top: 18px;
+            font-family: var(--font-display);
+            font-size: clamp(34px, 4vw, 47px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .about-description {
+            max-width: 430px;
+            margin-top: 20px;
+            color: #717a83;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .about-list {
+            border-top: 1px solid #dce3e4;
+        }
+
+        .about-item {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+            gap: 15px;
+            padding: 19px 0;
+            border-bottom: 1px solid #dce3e4;
+        }
+
+        .about-item-number {
+            color: var(--pink);
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .about-item h3 {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .about-item p {
+            margin-top: 5px;
+            color: #77818a;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           08. КОНТАКТНЫЙ БЛОК
+        ========================================= */
+
+        .contact-section {
+            padding-block: 90px;
+        }
+
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 30px;
+            padding: 48px;
+            background: var(--blue);
+            color: white;
+        }
+
+        .contact-eyebrow {
+            margin-bottom: 14px;
+            color: #e1f8ff;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .contact-box h2 {
+            font-family: var(--font-display);
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 900;
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+        }
+
+        .contact-box p {
+            margin-top: 12px;
+            color: #e3f7fc;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .contact-box .button {
+            background: white;
+            color: var(--ink);
+            border-color: white;
+            white-space: nowrap;
+        }
+
+        .contact-box .button:hover {
+            background: transparent;
+            color: white;
+        }
+
+
+        /* =========================================
+           09. ПОДВАЛ
+        ========================================= */
+
+        .footer {
+            padding-block: 28px;
+            border-top: 1px solid var(--line);
+            background: white;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .footer-name {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .footer-caption {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .footer-address {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .footer-phone {
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .footer-vk {
+            color: #2477c7;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+
+        /* =========================================
+           10. АДАПТИВНОСТЬ
+        ========================================= */
+
+        @media (max-width: 950px) {
+            .navigation {
+                gap: 17px;
+            }
+
+            .header-right {
+                gap: 12px;
+            }
+
+            .header-button {
+                display: none;
+            }
+
+            .hero {
+                gap: 25px;
+            }
+
+            .hero h1 {
+                font-size: 58px;
+            }
+
+            .art-logo {
+                width: min(85%, 320px);
+            }
+
+            .about-grid {
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: calc(100% - 36px);
+            }
+
+            .header-inner {
+                min-height: 72px;
+                flex-wrap: wrap;
+                row-gap: 10px;
+                padding-block: 12px;
+            }
+
+            .brand-logo {
+                width: 42px;
+                height: 42px;
+            }
+
+            .brand-name {
+                font-size: 16px;
+            }
+
+            .brand-description {
+                font-size: 8px;
+            }
+
+            .navigation {
+                order: 3;
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+                padding-top: 9px;
+                border-top: 1px solid var(--line);
+            }
+
+            .navigation a {
+                padding-block: 5px;
+                font-size: 11px;
+            }
+
+            .header-right {
+                margin-left: auto;
+            }
+
+            .header-phone {
+                font-size: 11px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding-block: 35px 65px;
+            }
+
+            .hero-art {
+                grid-row: 1;
+                min-height: auto;
+                padding: 20px 0;
+            }
+
+            .art-logo {
+                width: min(65%, 250px);
+            }
+
+            .hero h1 {
+                margin-top: 19px;
+                font-size: clamp(46px, 12vw, 62px);
+                letter-spacing: -2.8px;
+            }
+
+            .hero-description {
+                margin-top: 17px;
+                font-size: 12px;
+            }
+
+            .hero-bottom {
+                margin-top: 23px;
+                gap: 15px;
+            }
+
+            .strip-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .strip-item {
+                min-height: 58px;
+                padding: 12px;
+                font-size: 9px;
+            }
+
+            .strip-item:nth-child(3) {
+                border-left: 1px solid #ffffff20;
+            }
+
+            .services {
+                padding-block: 65px;
+            }
+
+            .section-top {
+                display: block;
+                margin-bottom: 28px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .section-description {
+                margin-top: 15px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .service-card {
+                min-height: 195px;
+                padding: 15px;
+            }
+
+            .service-card h3 {
+                font-size: 13px;
+            }
+
+            .service-card p {
+                font-size: 10px;
+            }
+
+            .service-price {
+                font-size: 13px;
+            }
+
+            .service-age {
+                font-size: 8px;
+                padding: 5px 6px;
+            }
+
+            .about {
+                padding-block: 60px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-title {
+                font-size: 36px;
+            }
+
+            .contact-section {
+                padding-block: 60px;
+            }
+
+            .contact-box {
+                grid-template-columns: 1fr;
+                padding: 30px 24px;
+                gap: 22px;
+            }
+
+            .contact-box h2 {
+                font-size: 34px;
+            }
+
+            .contact-box .button {
+                width: fit-content;
+            }
+
+            .footer-inner {
+                justify-content: flex-start;
+            }
+
+            .footer-address {
+                width: 100%;
+                order: 2;
+            }
+
+            .footer-phone {
+                order: 3;
+            }
+
+            .footer-vk {
+                order: 4;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                min-height: 165px;
+            }
+
+            .service-top {
+                margin-bottom: 16px;
+            }
+
+            .art-logo {
+                width: min(70%, 230px);
+            }
+        }
+
+
+        /* Дополнительная настройка мобильных экранов */
+        @media (max-width: 520px) {
+            .container {
+                width: calc(100% - 32px);
+            }
+
+            .hero {
+                gap: 18px;
+                padding-block: 24px 48px;
+            }
+
+            .hero-art {
+                padding: 12px 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(40px, 11.5vw, 52px);
+                line-height: 1.06;
+                letter-spacing: -2.4px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+                line-height: 1.75;
+            }
+
+            .hero-bottom {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .hero-bottom .button {
+                width: 100%;
+            }
+
+            .hero-phone {
+                font-size: 13px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                min-height: 0;
+                padding: 19px;
+            }
+
+            .service-top {
+                margin-bottom: 15px;
+            }
+
+            .service-card h3 {
+                max-width: none;
+                font-size: 15px;
+            }
+
+            .service-card p {
+                font-size: 11px;
+            }
+
+            .service-bottom {
+                padding-top: 15px;
+            }
+
+            .contact-box {
+                padding: 26px 20px;
+            }
+
+            .contact-box h2 {
+                font-size: clamp(29px, 8vw, 34px);
+            }
+
+            .contact-box .button {
+                width: 100%;
+                white-space: normal;
+                text-align: center;
+            }
+
+            .footer-inner {
+                gap: 16px;
+            }
+
+            .footer-address {
+                line-height: 1.6;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .brand-logo {
+                width: 38px;
+                height: 38px;
+            }
+
+            .brand-name {
+                font-size: 15px;
+            }
+
+            .brand-description {
+                font-size: 7px;
+                letter-spacing: .9px;
+            }
+
+            .header-phone {
+                font-size: 10px;
+            }
+
+            .header-phone span {
+                display: none;
+            }
+
+            .navigation {
+                gap: 8px;
+            }
+
+            .navigation a {
+                font-size: 10px;
+            }
+
+            .hero h1 {
+                font-size: clamp(38px, 11vw, 44px);
+                letter-spacing: -2px;
+            }
+
+            .hero-label {
+                max-width: 100%;
+                font-size: 9px;
+                letter-spacing: .6px;
+            }
+
+            .strip-item {
+                gap: 8px;
+                font-size: 8px;
+            }
+
+            .section-title,
+            .about-title {
+                font-size: 32px;
+                letter-spacing: -1.4px;
+            }
+
+            .about-item {
+                grid-template-columns: 34px minmax(0, 1fr);
+                gap: 10px;
+            }
+        }
+
+        /* Клавиатурная навигация и комфортное отображение */
+        a:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         ШАПКА
+    ========================================== -->
+
+    <header class="header" id="top">
+        <div class="container header-inner">
+
+            <a href="#top" class="brand">
+                <img
+                    src="logo.png"
+                    alt="Логотип Эрудит"
+                    class="brand-logo"
+                >
+
+                <div>
+                    <div class="brand-name">ЭРУДИТ</div>
+                    <div class="brand-description">
+                        ДЕТСКИЙ ЦЕНТР · ПОЛЯРНЫЙ
+                    </div>
+                </div>
+            </a>
+
+            <nav class="navigation" aria-label="Основная навигация">
+                <a href="#services">Услуги</a>
+                <a href="#about">О центре</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+
+            <div class="header-right">
+                <a href="tel:+79522926614" class="header-phone">
+                    +7 (952) 292-66-14
+                    <span>Позвонить в центр</span>
+                </a>
+
+                <a
+                    href="https://vk.ru/eruditepolarnii"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button button-dark header-button"
+                >
+                    Записаться
+                    <span class="button-arrow">↗</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- =========================================
+             ПЕРВЫЙ ЭКРАН
+        ========================================== -->
+
+        <section class="container hero">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    <span class="hero-label-mark"></span>
+                    Детский центр творчества и развития
+                </div>
+
+                <h1>
+                    Расти.<br>
+                    <span class="hero-title-blue">Твори.</span><br>
+                    <span class="hero-title-pink">Открывай</span><br>
+                    новое!
+                </h1>
+
+                <p class="hero-description">
+                    <strong>«Эрудит»</strong> — пространство, где любопытство
+                    превращается в знания, творчество — в открытия,
+                    а каждый ребёнок может развиваться в своём темпе.
+                </p>
+
+                <div class="hero-bottom">
+
+                    <a
+                        href="https://vk.ru/eruditepolarnii"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="button"
+                    >
+                        Выбрать занятие
+                        <span class="button-arrow">↗</span>
+                    </a>
+
+                    <a href="tel:+79522926614" class="hero-phone">
+                        +7 (952) 292-66-14
+                        <small>Свяжитесь с нами</small>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Логотип без дополнительного оформления -->
+
+            <div class="hero-art">
+                <img
+                    src="logo.png"
+                    alt="Детский центр «Эрудит»"
+                    class="art-logo"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             НАПРАВЛЕНИЯ
+        ========================================== -->
+
+        <section class="color-strip">
+
+            <div class="container strip-inner">
+
+                <div class="strip-item">
+                    <span class="strip-number">01</span>
+                    ТВОРЧЕСТВО
+                </div>
+
+                <div class="strip-item">
+                    <span class="strip-number">02</span>
+                    ИНТЕЛЛЕКТ
+                </div>
+
+                <div class="strip-item">
+                    <span class="strip-number">03</span>
+                    ОБУЧЕНИЕ
+                </div>
+
+                <div class="strip-item">
+                    <span class="strip-number">04</span>
+                    РАЗВИТИЕ
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             УСЛУГИ И ЦЕНЫ
+        ========================================== -->
+
+        <section class="services" id="services">
+
+            <div class="container">
+
+                <div class="section-top">
+
+                    <div>
+                        <div class="eyebrow">
+                            Занятия и услуги
+                        </div>
+
+                        <h2 class="section-title">
+                            Найдите занятие<br>
+                            по интересам
+                        </h2>
+                    </div>
+
+                    <p class="section-description">
+                        В центре собраны творческие, интеллектуальные
+                        и развивающие программы для детей разного возраста.
+                        Выбирайте направление, которое понравится ребёнку.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">01 / ТВОРЧЕСТВО</span>
+                            <span class="service-age">Для детей</span>
+                        </div>
+                        <h3>Волшебный крючок</h3>
+                        <p>Занятия рукоделием и развитие творческих навыков.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">850 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">02 / ОБУЧЕНИЕ</span>
+                            <span class="service-age">Школьникам</span>
+                        </div>
+                        <h3>Домашние задания — легко</h3>
+                        <p>Помощь с выполнением домашних заданий.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">1 500 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">03 / СПЕЦИАЛИСТЫ</span>
+                            <span class="service-age">Консультация</span>
+                        </div>
+                        <h3>Консультация нейропсихолога</h3>
+                        <p>Индивидуальная консультация специалиста.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">2 000 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">04 / СПЕЦИАЛИСТЫ</span>
+                            <span class="service-age">Консультация</span>
+                        </div>
+                        <h3>Консультация педагога-психолога</h3>
+                        <p>Помощь и рекомендации педагога-психолога.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">2 000 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">05 / ОБУЧЕНИЕ</span>
+                            <span class="service-age">Школьникам</span>
+                        </div>
+                        <h3>Помощь школьнику с учёбой</h3>
+                        <p>Поддержка в освоении школьной программы.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">1 400 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">06 / ИНТЕЛЛЕКТ</span>
+                            <span class="service-age">5–15 лет</span>
+                        </div>
+                        <h3>Шахматы и шашки</h3>
+                        <p>Логика, стратегия и внимательность через игру.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">950 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">07 / РАЗВИТИЕ</span>
+                            <span class="service-age">4–5 лет</span>
+                        </div>
+                        <h3>Развивающие занятия «Умничка»</h3>
+                        <p>Занятия для любознательных дошкольников.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">1 100 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">08 / ОБУЧЕНИЕ</span>
+                            <span class="service-age">С 5 лет</span>
+                        </div>
+                        <h3>Подготовка к школе</h3>
+                        <p>Помогаем освоить важные навыки перед школой.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">1 100–1 300 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">09 / ОБУЧЕНИЕ</span>
+                            <span class="service-age">4–12 лет</span>
+                        </div>
+                        <h3>Скорочтение</h3>
+                        <p>Развитие навыков чтения и понимания текста.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">1 100–1 450 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">10 / ТВОРЧЕСТВО</span>
+                            <span class="service-age">2–15 лет</span>
+                        </div>
+                        <h3>ИЗО-студия</h3>
+                        <p>Рисование и знакомство с художественными техниками.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">950–1 100 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">11 / ТВОРЧЕСТВО</span>
+                            <span class="service-age">2–15 лет</span>
+                        </div>
+                        <h3>Игровые занятия LEGO-мастер</h3>
+                        <p>Конструирование, фантазия и обучение через игру.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">700–850 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">12 / ОБУЧЕНИЕ</span>
+                            <span class="service-age">5–12 лет</span>
+                        </div>
+                        <h3>Каллиграфия</h3>
+                        <p>Красивое и аккуратное письмо.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">1 200–1 450 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">13 / РАЗВИТИЕ</span>
+                            <span class="service-age">3–4 года</span>
+                        </div>
+                        <h3>Развивающие занятия «Знайка»</h3>
+                        <p>Первые открытия и познавательные занятия.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">900–1 000 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-top">
+                            <span class="service-index">14 / ПРОКАТ</span>
+                            <span class="service-age">Для праздников</span>
+                        </div>
+                        <h3>Карнавальные и тематические костюмы</h3>
+                        <p>Прокат детских костюмов для праздников и мероприятий.</p>
+                        <div class="service-bottom">
+                            <span class="service-price">От 350 ₽</span>
+                            <span class="service-mark"></span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="price-note">
+                    Цены указаны по информации центра.
+                    Актуальную стоимость и формат оплаты уточняйте при записи.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             О ЦЕНТРЕ
+        ========================================== -->
+
+        <section class="about" id="about">
+
+            <div class="container about-grid">
+
+                <div>
+
+                    <div class="eyebrow">
+                        О детском центре
+                    </div>
+
+                    <h2 class="about-title">
+                        Развитие начинается<br>
+                        с интереса
+                    </h2>
+
+                    <p class="about-description">
+                        «Эрудит» объединяет разные направления детского
+                        развития. Здесь можно учиться, заниматься творчеством,
+                        развивать мышление и находить новые увлечения.
+                    </p>
+
+                </div>
+
+
+                <div class="about-list">
+
+                    <article class="about-item">
+                        <div class="about-item-number">01</div>
+                        <div>
+                            <h3>Разные направления</h3>
+                            <p>Творческие, интеллектуальные и развивающие занятия.</p>
+                        </div>
+                    </article>
+
+                    <article class="about-item">
+                        <div class="about-item-number">02</div>
+                        <div>
+                            <h3>Для разного возраста</h3>
+                            <p>Программы для дошкольников и школьников.</p>
+                        </div>
+                    </article>
+
+                    <article class="about-item">
+                        <div class="about-item-number">03</div>
+                        <div>
+                            <h3>Обучение через интерес</h3>
+                            <p>Игровые форматы и занятия, в которых хочется участвовать.</p>
+                        </div>
+                    </article>
+
+                    <article class="about-item">
+                        <div class="about-item-number">04</div>
+                        <div>
+                            <h3>Поддержка развития</h3>
+                            <p>
+                                Возможность выбрать подходящее занятие
+                                или обратиться к специалисту.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             КОНТАКТЫ
+        ========================================== -->
+
+        <section class="contact-section" id="contacts">
+
+            <div class="container">
+
+                <div class="contact-box">
+
+                    <div>
+                        <div class="contact-eyebrow">
+                            Детский центр «Эрудит»
+                        </div>
+
+                        <h2>
+                            Найдём занятие<br>
+                            по душе!
+                        </h2>
+
+                        <p>
+                            Свяжитесь с нами, чтобы узнать подробности
+                            и подобрать направление для ребёнка.
+                        </p>
+                    </div>
+
+                    <a
+                        href="https://vk.ru/eruditepolarnii"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="button"
+                    >
+                        Написать ВКонтакте
+                        <span class="button-arrow">↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         ПОДВАЛ
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <a href="#top" class="footer-brand">
+
+                <img
+                    src="logo.png"
+                    alt="Эрудит"
+                    class="footer-logo"
+                >
+
+                <div>
+                    <div class="footer-name">
+                        Детский центр «Эрудит»
+                    </div>
+
+                    <div class="footer-caption">
+                        Творчество и интеллектуальное развитие
+                    </div>
+                </div>
+
+            </a>
+
+            <div class="footer-address">
+                г. Полярный, ул. Лунина, 11
+            </div>
+
+            <a href="tel:+79522926614" class="footer-phone">
+                +7 (952) 292-66-14
+            </a>
+
+            <a
+                href="https://vk.ru/eruditepolarnii"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-vk"
+            >
+                Сообщество ВКонтакте ↗
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
